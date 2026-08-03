@@ -1,0 +1,58 @@
+// ==========================================================================
+// DESIGN TOKENS — AI Resume Builder
+// ==========================================================================
+
+// Color palette
+$primary:      #6C63FF;
+$secondary:    #8B5CF6;
+$accent:       #00C9A7;
+$bg:           #F8FAFC;
+$dark:         #0F172A;
+$text:         #475569;
+$success:      #22C55E;
+
+$white:        #FFFFFF;
+$border-light: rgba(15, 23, 42, 0.08);
+$glass-bg:     rgba(255, 255, 255, 0.65);
+$glass-border: rgba(255, 255, 255, 0.4);
+
+// Gradients
+$gradient-primary: linear-gradient(135deg, $primary 0%, $secondary 100%);
+$gradient-accent:  linear-gradient(135deg, $accent 0%, #00A8E8 100%);
+$gradient-mesh:    radial-gradient(circle at 15% 20%, rgba(108,99,255,0.16), transparent 45%),
+                    radial-gradient(circle at 85% 10%, rgba(0,201,167,0.14), transparent 40%),
+                    radial-gradient(circle at 50% 90%, rgba(139,92,246,0.12), transparent 45%);
+$gradient-dark:    linear-gradient(160deg, #0F172A 0%, #1E1B4B 100%);
+
+// Typography
+$font-heading: 'Rubik', sans-serif;
+$font-body:    'Inter', sans-serif;
+
+$fs-h1: clamp(2.5rem, 5vw, 4.25rem);
+$fs-h2: clamp(2rem, 3.4vw, 3rem);
+$fs-h3: clamp(1.35rem, 2vw, 1.75rem);
+$fs-lead: clamp(1.05rem, 1.4vw, 1.25rem);
+
+// Spacing / radii / shadows
+$radius-sm:  12px;
+$radius-md:  16px;
+$radius-lg:  24px;
+$radius-pill: 999px;
+
+$shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+$shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+$shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.12);
+$shadow-glow: 0 0 0 1px rgba(108,99,255,0.08), 0 20px 50px rgba(108,99,255,0.18);
+
+$section-space: clamp(4.5rem, 9vw, 8rem);
+
+// Transitions
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+$transition-base: 0.35s $ease-out;
+
+// Breakpoints (mirrors bootstrap)
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
+$bp-xxl: 1400px;

@@ -1,0 +1,220 @@
+// ==========================================================================
+// INTERACTIVE RESUME BUILDER
+// ==========================================================================
+
+.builder-panel {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 0;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-lg;
+  background: $white;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.builder-form {
+  padding: clamp(1.8rem, 4vw, 3rem);
+  border-right: 1px solid $border-light;
+
+  .progress-track {
+    height: 6px;
+    border-radius: $radius-pill;
+    background: $bg;
+    overflow: hidden;
+    margin-bottom: 2rem;
+
+    .progress-fill {
+      height: 100%;
+      width: 35%;
+      border-radius: $radius-pill;
+      background: $gradient-primary;
+      transition: width 0.6s $ease-out;
+    }
+  }
+
+  .form-field {
+    margin-bottom: 1.3rem;
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: $dark;
+      margin-bottom: 0.5rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1.5px solid $border-light;
+      border-radius: $radius-sm;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-family: $font-body;
+      color: $dark;
+      background: $bg;
+      transition: $transition-base;
+
+      &:focus {
+        outline: none;
+        border-color: $primary;
+        background: $white;
+        box-shadow: 0 0 0 4px rgba(108,99,255,0.1);
+      }
+    }
+    textarea { resize: none; min-height: 88px; }
+  }
+
+  .ai-suggest-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: $accent;
+    background: rgba(0,201,167,0.1);
+    padding: 6px 12px;
+    border-radius: $radius-pill;
+    margin-top: 0.6rem;
+  }
+}
+
+.builder-preview {
+  background: $bg;
+  padding: clamp(1.8rem, 4vw, 3rem);
+  @include flex-center;
+
+  .preview-sheet {
+    background: $white;
+    width: 100%;
+    max-width: 340px;
+    border-radius: $radius-md;
+    box-shadow: $shadow-md;
+    padding: 1.75rem;
+
+    .ps-name { font-family: $font-heading; font-weight: 700; font-size: 1.1rem; color: $dark; }
+    .ps-role { font-size: 0.82rem; color: $primary; font-weight: 600; margin-bottom: 1rem; }
+
+    .type-line {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: $text;
+      border-right: 2px solid $primary;
+      display: inline;
+      animation: blinkCursor 0.9s steps(1) infinite;
+    }
+
+    .ps-section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: $dark;
+      margin: 1.2rem 0 0.6rem;
+    }
+
+    .ps-skill-row {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      span {
+        font-size: 0.68rem; font-weight: 600;
+        padding: 4px 10px; border-radius: $radius-pill;
+        background: rgba(108,99,255,0.08); color: $primary;
+      }
+    }
+  }
+}
+
+@keyframes blinkCursor {
+  50% { border-color: transparent; }
+}
+
+// ATS SCORE SECTION
+.ats-panel {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.score-meter-wrap {
+  position: relative;
+  width: 260px;
+  margin: 0 auto;
+
+  svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+  .meter-bg { fill: none; stroke: $border-light; stroke-width: 10; }
+  .meter-fill {
+    fill: none;
+    stroke: url(#atsGradient);
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-dasharray: 691;
+    stroke-dashoffset: 691;
+    transition: stroke-dashoffset 1.4s $ease-out;
+  }
+
+  .meter-label {
+    position: absolute;
+    inset: 0;
+    @include flex-center;
+    flex-direction: column;
+
+    .meter-num {
+      font-family: $font-heading;
+      font-weight: 700;
+      font-size: 2.6rem;
+      color: $dark;
+    }
+    .meter-tag {
+      font-size: 0.8rem;
+      color: $success;
+      font-weight: 600;
+      background: rgba(34,197,94,0.1);
+      padding: 4px 12px;
+      border-radius: $radius-pill;
+      margin-top: 4px;
+    }
+  }
+}
+
+.ats-checklist {
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 1rem 0;
+    border-bottom: 1px solid $border-light;
+    &:last-child { border-bottom: none; }
+
+    .check-icon {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(34,197,94,0.12);
+      color: $success;
+      @include flex-center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+
+    h4 { font-size: 0.98rem; margin-bottom: 3px; }
+    p { font-size: 0.85rem; color: $text; }
+
+    .check-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: $radius-pill;
+      background: $border-light;
+      margin-top: 8px;
+      overflow: hidden;
+      span { display: block; height: 100%; background: $gradient-accent; border-radius: $radius-pill; }
+    }
+  }
+}

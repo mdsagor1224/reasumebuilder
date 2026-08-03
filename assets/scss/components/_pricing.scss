@@ -1,0 +1,211 @@
+// ==========================================================================
+// TESTIMONIALS
+// ==========================================================================
+
+.testimonial-card {
+  @include card-base;
+  padding: 2rem 1.9rem;
+  height: auto;
+  margin: 6px;
+
+  .stars { color: #FBBF24; font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .quote { font-size: 0.98rem; color: $dark; line-height: 1.7; margin-bottom: 1.6rem; }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 12px;
+    .avatar-circle {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: $gradient-primary;
+      @include flex-center;
+      color: $white; font-family: $font-heading; font-weight: 700; font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    h5 { font-size: 0.92rem; color: $dark; margin-bottom: 1px; }
+    span { font-size: 0.78rem; color: $text; }
+  }
+}
+
+.swiper-pagination-bullet-cs {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: $border-light; display: inline-block; margin: 0 4px;
+  transition: $transition-base; cursor: pointer;
+  &.is-active { width: 26px; border-radius: $radius-pill; background: $gradient-primary; }
+}
+
+.swiper-nav-btn {
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 1.5px solid $border-light;
+  @include flex-center;
+  color: $dark;
+  transition: $transition-base;
+  &:hover { background: $gradient-primary; color: $white; border-color: transparent; }
+}
+
+// ==========================================================================
+// PRICING
+// ==========================================================================
+
+.pricing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: $white;
+  border: 1px solid $border-light;
+  padding: 6px;
+  border-radius: $radius-pill;
+  box-shadow: $shadow-sm;
+
+  .toggle-label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: $radius-pill;
+    color: $text;
+    cursor: pointer;
+    transition: $transition-base;
+    &.is-active { background: $gradient-primary; color: $white; }
+  }
+
+  .save-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: $success;
+    background: rgba(34,197,94,0.12);
+    padding: 3px 9px;
+    border-radius: $radius-pill;
+  }
+}
+
+.price-card {
+  @include card-base;
+  padding: 2.4rem 2rem;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+  .price-desc { font-size: 0.86rem; color: $text; margin-bottom: 1.6rem; }
+
+  .price-value {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 1.8rem;
+
+    .currency { font-size: 1.2rem; font-weight: 700; color: $dark; }
+    .amount { font-family: $font-heading; font-size: 2.8rem; font-weight: 700; color: $dark; }
+    .period { font-size: 0.86rem; color: $text; }
+  }
+
+  .price-features {
+    margin-bottom: 2rem;
+    flex: 1;
+    li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.88rem; margin-bottom: 0.85rem; color: $text;
+      i { color: $accent; margin-top: 3px; flex-shrink: 0; }
+    }
+  }
+
+  &--popular {
+    background: $gradient-dark;
+    color: rgba(255,255,255,0.75);
+    box-shadow: $shadow-lg;
+    transform: scale(1.04);
+
+    h3, .amount, .currency { color: $white; }
+    .price-desc { color: rgba(255,255,255,0.6); }
+    .price-features li { color: rgba(255,255,255,0.75); }
+
+    .popular-badge {
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      background: $gradient-accent;
+      color: $dark;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: $radius-pill;
+      box-shadow: $shadow-md;
+    }
+
+    @media (max-width: $bp-lg) { transform: none; }
+  }
+
+  &:not(.price-card--popular):hover { transform: translateY(-6px); box-shadow: $shadow-md; }
+}
+
+// ==========================================================================
+// FAQ
+// ==========================================================================
+
+.faq-accordion {
+  .accordion-item {
+    background: $white;
+    border: 1px solid $border-light;
+    border-radius: $radius-md !important;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+
+  .accordion-button {
+    font-family: $font-heading;
+    font-weight: 600;
+    font-size: 1rem;
+    color: $dark;
+    padding: 1.4rem 1.6rem;
+    box-shadow: none !important;
+
+    &::after {
+      background-image: none;
+      font-family: 'bootstrap-icons';
+      content: '\f282';
+      font-size: 1rem;
+      color: $primary;
+      transition: transform $transition-base;
+      width: auto; height: auto;
+    }
+    &:not(.collapsed) {
+      color: $primary;
+      background: rgba(108,99,255,0.05);
+      &::after { transform: rotate(180deg); }
+    }
+  }
+
+  .accordion-body {
+    padding: 0 1.6rem 1.6rem;
+    font-size: 0.92rem;
+    color: $text;
+  }
+}
+
+// ==========================================================================
+// CTA BANNER
+// ==========================================================================
+
+.cta-banner {
+  position: relative;
+  border-radius: $radius-lg;
+  background: $gradient-dark;
+  padding: clamp(2.8rem, 6vw, 5rem);
+  text-align: center;
+  overflow: hidden;
+
+  h2 { color: $white; margin-bottom: 1rem; }
+  p { color: rgba(255,255,255,0.65); max-width: 480px; margin: 0 auto 2.2rem; }
+
+  .cta-glow-1 { position: absolute; top: -80px; left: -60px; width: 260px; height: 260px; background: $primary; filter: blur(90px); opacity: 0.5; }
+  .cta-glow-2 { position: absolute; bottom: -100px; right: -60px; width: 280px; height: 280px; background: $accent; filter: blur(90px); opacity: 0.4; }
+
+  .cta-inner { position: relative; z-index: 1; }
+
+  .cta-note {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 1.4rem; font-size: 0.82rem; color: rgba(255,255,255,0.5);
+    i { color: $accent; }
+  }
+}

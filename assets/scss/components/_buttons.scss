@@ -1,0 +1,98 @@
+// ==========================================================================
+// BUTTONS
+// ==========================================================================
+
+.btn-cs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 13px 28px;
+  border-radius: $radius-pill;
+  transition: transform $transition-base, box-shadow $transition-base, background $transition-base, color $transition-base;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity $transition-base;
+  }
+}
+
+.btn-primary-cs {
+  background: $gradient-primary;
+  color: $white;
+  box-shadow: 0 10px 24px rgba(108, 99, 255, 0.32);
+
+  &:hover {
+    color: $white;
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(108, 99, 255, 0.42);
+  }
+  &:active { transform: translateY(-1px); }
+}
+
+.btn-outline-cs {
+  background: transparent;
+  color: $dark;
+  border: 1.5px solid $border-light;
+
+  &:hover {
+    color: $primary;
+    border-color: $primary;
+    transform: translateY(-3px);
+  }
+}
+
+.btn-ghost-cs {
+  background: rgba(108,99,255,0.08);
+  color: $primary;
+
+  &:hover { background: rgba(108,99,255,0.15); transform: translateY(-2px); }
+}
+
+.btn-light-cs {
+  background: $white;
+  color: $dark;
+  box-shadow: $shadow-md;
+  &:hover { transform: translateY(-3px); box-shadow: $shadow-lg; }
+}
+
+.btn-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: $font-heading;
+  font-weight: 600;
+  color: $dark;
+  font-size: 0.95rem;
+
+  .play-icon {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    @include glass($bg: rgba(255,255,255,0.55));
+    box-shadow: $shadow-sm;
+    @include flex-center;
+    color: $primary;
+    font-size: 1.1rem;
+    transition: $transition-base;
+    flex-shrink: 0;
+  }
+
+  &:hover .play-icon {
+    background: $gradient-primary;
+    color: $white;
+    transform: scale(1.08);
+  }
+}
+
+.btn-sm-cs { padding: 9px 20px; font-size: 0.85rem; }

@@ -1,0 +1,28 @@
+// ==========================================================================
+// MAIN.SCSS — AI Resume Builder SaaS Landing Page
+// Architecture: base / utilities / layout / components / pages
+// ==========================================================================
+
+// Base
+@import 'base/variables';
+@import 'utilities/mixins';
+@import 'base/reset';
+@import 'base/typography';
+
+// Utilities
+@import 'utilities/helpers';
+
+// Layout
+@import 'layout/header';
+@import 'layout/footer';
+
+// Components
+@import 'components/buttons';
+@import 'components/hero';
+@import 'components/cards';
+@import 'components/builder';
+@import 'components/templates';
+@import 'components/pricing';
+
+// Pages
+@import 'pages/home';

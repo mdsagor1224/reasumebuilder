@@ -1,0 +1,64 @@
+// ==========================================================================
+// HOME PAGE SPECIFIC TWEAKS
+// ==========================================================================
+
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: $bg;
+  z-index: 9999;
+  @include flex-center;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+
+  .loader-mark {
+    width: 54px; height: 54px;
+    border-radius: 16px;
+    background: $gradient-primary;
+    display: grid; place-items: center;
+    color: $white;
+    font-family: $font-heading;
+    font-weight: 700;
+    animation: pulseLoader 1.1s ease-in-out infinite;
+  }
+
+  &.is-hidden { opacity: 0; visibility: hidden; }
+}
+
+@keyframes pulseLoader {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+
+.back-to-top {
+  position: fixed;
+  right: 26px; bottom: 26px;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: $gradient-primary;
+  color: $white;
+  @include flex-center;
+  box-shadow: $shadow-md;
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: $transition-base;
+
+  &.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+  &:hover { transform: translateY(-4px); color: $white; }
+}
+
+.badge-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.soft-tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: $radius-pill;
+  background: rgba(15,23,42,0.05);
+  color: $text;
+}

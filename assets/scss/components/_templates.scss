@@ -1,0 +1,131 @@
+// ==========================================================================
+// TEMPLATES GALLERY
+// ==========================================================================
+
+.template-card {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  position: relative;
+  background: $white;
+  box-shadow: $shadow-sm;
+  transition: transform $transition-base, box-shadow $transition-base;
+  cursor: pointer;
+
+  &:hover { transform: translateY(-8px); box-shadow: $shadow-lg; }
+
+  .template-thumb {
+    aspect-ratio: 3/4;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+
+    .t-line { height: 6px; border-radius: 3px; }
+    .t-line.w-90 { width: 90%; }
+    .t-line.w-70 { width: 70%; }
+    .t-line.w-50 { width: 50%; }
+    .t-line.w-40 { width: 40%; }
+
+    .t-block { flex: 1; border-radius: 8px; margin-top: 4px; }
+  }
+
+  .template-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.1) 55%, transparent 100%);
+    opacity: 0;
+    transition: opacity $transition-base;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 1.4rem;
+  }
+
+  &:hover .template-overlay { opacity: 1; }
+
+  .template-meta {
+    padding: 1rem 1.25rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h4 { font-size: 0.98rem; }
+    span { font-size: 0.75rem; color: $text; }
+  }
+
+  &--professional .template-thumb { background: linear-gradient(160deg, #EEF2FF, #F8FAFC); .t-line, .t-block { background: rgba(108,99,255,0.25); } }
+  &--modern .template-thumb { background: linear-gradient(160deg, #ECFEFF, #F8FAFC); .t-line, .t-block { background: rgba(0,201,167,0.3); } }
+  &--executive .template-thumb { background: linear-gradient(160deg, #F1F5F9, #F8FAFC); .t-line, .t-block { background: rgba(15,23,42,0.25); } }
+  &--creative .template-thumb { background: linear-gradient(160deg, #FDF4FF, #F8FAFC); .t-line, .t-block { background: rgba(139,92,246,0.3); } }
+  &--minimal .template-thumb { background: linear-gradient(160deg, #FAFAFA, #F8FAFC); .t-line, .t-block { background: rgba(71,85,105,0.2); } }
+  &--corporate .template-thumb { background: linear-gradient(160deg, #EFF6FF, #F8FAFC); .t-line, .t-block { background: rgba(0,168,232,0.3); } }
+}
+
+// ==========================================================================
+// AI WORKFLOW TIMELINE
+// ==========================================================================
+
+.workflow-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  counter-reset: step;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, $border-light 0 10px, transparent 10px 18px);
+    z-index: 0;
+  }
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: 1fr;
+    &::before { display: none; }
+  }
+}
+
+.workflow-step {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+
+  .step-num {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: $white;
+    border: 2px solid $border-light;
+    @include flex-center;
+    margin: 0 auto 1.4rem;
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: $primary;
+    transition: $transition-base;
+    position: relative;
+  }
+
+  &.is-active .step-num {
+    background: $gradient-primary;
+    color: $white;
+    border-color: transparent;
+    box-shadow: 0 10px 24px rgba(108,99,255,0.35);
+  }
+
+  h4 { font-size: 1.02rem; margin-bottom: 0.5rem; }
+  p { font-size: 0.86rem; color: $text; max-width: 220px; margin: 0 auto; }
+
+  @media (max-width: $bp-lg) {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    text-align: left;
+    .step-num { margin: 0; flex-shrink: 0; }
+    p { margin: 0; }
+  }
+}

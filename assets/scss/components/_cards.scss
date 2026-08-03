@@ -1,0 +1,121 @@
+// ==========================================================================
+// FEATURE / GENERIC CARDS
+// ==========================================================================
+
+.feature-card {
+  @include card-base;
+  @include card-hover;
+  padding: 2.1rem 1.9rem;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+
+  .feature-icon {
+    width: 56px; height: 56px;
+    border-radius: $radius-md;
+    background: $gradient-primary;
+    @include flex-center;
+    color: $white;
+    font-size: 1.4rem;
+    margin-bottom: 1.4rem;
+    transition: transform $transition-base;
+  }
+
+  h3 { font-size: 1.15rem; margin-bottom: 0.7rem; }
+  p { font-size: 0.92rem; color: $text; }
+
+  .feature-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $primary;
+    font-family: $font-heading;
+    i { transition: transform $transition-base; }
+  }
+
+  &:hover {
+    .feature-icon { transform: rotate(-6deg) scale(1.06); }
+    .feature-link i { transform: translateX(4px); }
+  }
+
+  &--accent .feature-icon { background: $gradient-accent; }
+}
+
+.icon-square {
+  &.tone-1 { background: $gradient-primary; }
+  &.tone-2 { background: linear-gradient(135deg, $accent, #00A8E8); }
+  &.tone-3 { background: linear-gradient(135deg, $secondary, $primary); }
+}
+
+// Comparison cards (Why choose us)
+.compare-card {
+  border-radius: $radius-lg;
+  padding: 2.5rem 2rem;
+  height: 100%;
+
+  &--old {
+    background: $white;
+    border: 1.5px dashed rgba(71, 85, 105, 0.3);
+    opacity: 0.85;
+
+    ul li {
+      display: flex; gap: 10px; margin-bottom: 1rem; font-size: 0.92rem;
+      i { color: #CBD5E1; margin-top: 3px; }
+    }
+  }
+
+  &--new {
+    background: $gradient-dark;
+    color: rgba(255,255,255,0.8);
+    box-shadow: $shadow-lg;
+    position: relative;
+    overflow: hidden;
+
+    h3, h4 { color: $white; }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: $gradient-primary;
+      filter: blur(60px);
+      opacity: 0.5;
+    }
+
+    ul li {
+      display: flex; gap: 10px; margin-bottom: 1rem; font-size: 0.92rem;
+      position: relative; z-index: 1;
+      i { color: $accent; margin-top: 3px; }
+    }
+  }
+
+  .compare-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: $radius-pill;
+    margin-bottom: 1.2rem;
+  }
+  &--old .compare-tag { background: rgba(71,85,105,0.1); color: $text; }
+  &--new .compare-tag { background: rgba(0,201,167,0.15); color: $accent; }
+}
+
+.vs-badge {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: $gradient-primary;
+  color: $white;
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: 0.85rem;
+  @include flex-center;
+  box-shadow: $shadow-md;
+  margin: 0 auto;
+}

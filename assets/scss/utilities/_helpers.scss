@@ -1,0 +1,58 @@
+// ==========================================================================
+// UTILITY HELPERS
+// ==========================================================================
+
+.section { padding-top: $section-space; padding-bottom: $section-space; }
+.section-sm { padding-top: calc(#{$section-space} * 0.6); padding-bottom: calc(#{$section-space} * 0.6); }
+
+.bg-surface { background: $white; }
+.bg-soft {
+  background: $bg;
+  position: relative;
+}
+.bg-mesh {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: $gradient-mesh;
+    pointer-events: none;
+    z-index: 0;
+  }
+  > * { position: relative; z-index: 1; }
+}
+.bg-dark-surface {
+  background: $gradient-dark;
+  color: rgba(255,255,255,0.75);
+  h2, h3, h4 { color: $white; }
+}
+
+.divider-fade {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, $border-light, transparent);
+  border: none;
+}
+
+.container-fluid-custom {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  @include container-pad;
+}
+
+.rounded-blob { border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%; }
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.gradient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}

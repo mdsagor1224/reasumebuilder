@@ -1,0 +1,71 @@
+// ==========================================================================
+// TYPOGRAPHY
+// ==========================================================================
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  color: $dark;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+h1 { font-size: $fs-h1; font-weight: 700; }
+h2 { font-size: $fs-h2; font-weight: 700; }
+h3 { font-size: $fs-h3; }
+
+p { margin: 0; }
+
+.lead {
+  font-size: $fs-lead;
+  color: $text;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-heading;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $primary;
+  background: rgba(108, 99, 255, 0.08);
+  padding: 8px 16px;
+  border-radius: $radius-pill;
+  margin-bottom: 1.25rem;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $gradient-primary;
+    flex-shrink: 0;
+  }
+
+  &--light {
+    color: $white;
+    background: rgba(255,255,255,0.1);
+    &::before { background: $accent; }
+  }
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+
+  &--center { margin-left: auto; margin-right: auto; text-align: center; }
+}
+
+.text-gradient {
+  background: $gradient-primary;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-muted-custom { color: $text; }
